@@ -1,0 +1,1260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rohit & Tanu | Wedding Invitation</title>
+
+    <!-- <link href="https://share.google/JGqLcthG4mSUVW2a5" rel="stylesheet" /> -->
+    <!-- <img src="images/authentic-indian-bride-groom.jpg" alt="Wedding Couple" /> -->
+    <style>
+      :root {
+        --wine: #480817;
+        --wine2: #650d25;
+        --gold: #d9ad83;
+        --cream: #fff0e4;
+        --pink: #e9a6b7;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: #26030c;
+        color: var(--cream);
+        font-family: Montserrat, sans-serif;
+        overflow-x: hidden;
+      }
+
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+
+      /* CURTAIN OPENING */
+
+      #curtainScreen {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: grid;
+        place-items: center;
+        background: #30030e;
+        overflow: hidden;
+        transition:
+          opacity 1s,
+          visibility 1s;
+      }
+
+      .curtain {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 52%;
+        background: repeating-linear-gradient(
+          90deg,
+          #58091e 0,
+          #8e1539 12%,
+          #570719 25%,
+          #9a2045 38%,
+          #4b0618 52%
+        );
+        box-shadow: inset 0 0 35px #21000a;
+        transition: transform 2s cubic-bezier(0.7, 0, 0.2, 1);
+      }
+
+      .curtain.left {
+        left: 0;
+        border-right: 3px solid var(--gold);
+      }
+
+      .curtain.right {
+        right: 0;
+        border-left: 3px solid var(--gold);
+      }
+
+      #curtainScreen.open .left {
+        transform: translateX(-105%);
+      }
+
+      #curtainScreen.open .right {
+        transform: translateX(105%);
+      }
+
+      .curtain-bottom {
+        position: absolute;
+        bottom: 0;
+        height: 24px;
+        width: 100%;
+        background: repeating-linear-gradient(
+          90deg,
+          #b77d4e,
+          #f1c59a 3px,
+          #a56b43 6px
+        );
+      }
+
+      .open-prompt {
+        z-index: 2;
+        text-align: center;
+        position: relative;
+        margin-top: 55vh;
+        letter-spacing: 4px;
+        font-size: 11px;
+        color: #ffe3c8;
+        animation: pulse 1.7s infinite;
+        cursor: pointer;
+      }
+
+      .open-circle {
+        width: 62px;
+        height: 62px;
+        border: 1px solid var(--cream);
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        margin: 0 auto 18px;
+        font-size: 24px;
+      }
+
+      @keyframes pulse {
+        50% {
+          opacity: 0.45;
+          transform: scale(1.04);
+        }
+      }
+
+      /* LANGUAGE SCREEN */
+
+      #languageScreen {
+        position: fixed;
+        inset: 0;
+        z-index: 900;
+        background: #390511;
+        display: none;
+        place-items: center;
+        text-align: center;
+        padding: 25px;
+      }
+
+      .language-box {
+        max-width: 420px;
+        width: 100%;
+        padding: 45px 25px;
+        border: 1px solid var(--gold);
+        border-radius: 180px 180px 18px 18px;
+        background: linear-gradient(145deg, #fff0e5, #f5d9c9);
+        color: #571026;
+        box-shadow: 0 0 45px #170008;
+      }
+
+      .language-box .ganesh {
+        font-size: 38px;
+        color: #a77b52;
+      }
+
+      .language-box h2 {
+        font: 600 30px "Cormorant Garamond";
+        margin: 12px;
+      }
+
+      .language-box p {
+        font-size: 10px;
+        letter-spacing: 4px;
+        margin: 12px;
+      }
+
+      .lang-btn {
+        border: 1px solid #9e6a4c;
+        background: #5c1026;
+        color: #fff0e4;
+        padding: 13px 25px;
+        border-radius: 30px;
+        margin: 8px;
+        letter-spacing: 2px;
+      }
+
+      /* MAIN WEBSITE */
+
+      #site {
+        display: none;
+        max-width: 650px;
+        margin: auto;
+        position: relative;
+        background:
+          radial-gradient(circle at 10% 20%, #77172d55 1px, transparent 2px),
+          radial-gradient(circle at 80% 60%, #9b254055 1px, transparent 2px),
+          linear-gradient(150deg, #4b0718, #650e29 55%, #390511);
+        background-size:
+          22px 22px,
+          27px 27px,
+          auto;
+        min-height: 100vh;
+        overflow: hidden;
+      }
+
+      section {
+        position: relative;
+        padding: 85px 24px;
+        text-align: center;
+        z-index: 1;
+      }
+
+      .eyebrow {
+        font-size: 10px;
+        letter-spacing: 4px;
+        color: #e8bd98;
+        margin-bottom: 14px;
+      }
+
+      h2.section-title {
+        font: 500 clamp(32px, 8vw, 46px) "Cormorant Garamond";
+        color: #ffe6d4;
+        margin-bottom: 28px;
+      }
+
+      .script {
+        font-family: "Great Vibes", cursive;
+        color: #f2c9aa;
+      }
+
+      .gold-line {
+        width: 70px;
+        height: 1px;
+        background: var(--gold);
+        margin: 22px auto;
+      }
+
+      .floral {
+        position: absolute;
+        pointer-events: none;
+        z-index: 2;
+        font-size: 43px;
+        filter: drop-shadow(0 4px 8px #18000a);
+        opacity: 0.85;
+      }
+
+      .f1 {
+        top: 8px;
+        left: -7px;
+      }
+      .f2 {
+        top: 8px;
+        right: -7px;
+        transform: scaleX(-1);
+      }
+      .f3 {
+        bottom: 8px;
+        left: -8px;
+        transform: rotate(180deg);
+      }
+      .f4 {
+        bottom: 8px;
+        right: -8px;
+        transform: rotate(180deg);
+      }
+
+      /* FALLING PETALS */
+
+      .petals {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 5;
+        overflow: hidden;
+      }
+
+      .petal {
+        position: absolute;
+        top: -30px;
+        width: 10px;
+        height: 17px;
+        border-radius: 80% 10% 80% 10%;
+        background: linear-gradient(135deg, #ffe2df, #d87598);
+        opacity: 0.8;
+        animation: fall linear infinite;
+      }
+
+      @keyframes fall {
+        to {
+          transform: translate3d(100px, 110vh, 0) rotate(720deg);
+        }
+      }
+
+      /* HERO */
+
+      .hero {
+        min-height: 720px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: radial-gradient(ellipse, #8a294455, transparent 65%);
+        padding-top: 100px;
+      }
+
+      .hero-frame {
+        width: min(100%, 470px);
+        min-height: 560px;
+        border: 1px solid var(--gold);
+        outline: 1px dotted #e6c09d;
+        outline-offset: -10px;
+        border-radius: 190px 190px 12px 12px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 35px 18px;
+        background: linear-gradient(145deg, #26030b77, #7a173044);
+        box-shadow:
+          0 0 35px #19000988,
+          inset 0 0 30px #1c0008;
+        animation: appear 1.5s both;
+      }
+
+      @keyframes appear {
+        from {
+          opacity: 0;
+          transform: translateY(35px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      .hero .ganesh {
+        font-size: 42px;
+        color: var(--gold);
+        margin-bottom: 35px;
+      }
+
+      .hero .script {
+        font-size: clamp(48px, 12vw, 72px);
+        line-height: 1.3;
+      }
+
+      .hero .amp {
+        font: italic 30px "Cormorant Garamond";
+        color: var(--gold);
+        margin: 8px;
+      }
+
+      .hero .small {
+        font-size: 10px;
+        letter-spacing: 4px;
+        margin: 18px;
+        color: #eac6aa;
+      }
+
+      .hero .parents {
+        font: italic 16px "Cormorant Garamond";
+        line-height: 1.8;
+        margin-top: 30px;
+      }
+
+      /* DATE AND COUNTDOWN */
+
+      .date-card {
+        max-width: 360px;
+        margin: 30px auto 0;
+        background: linear-gradient(145deg, #fff3e9, #f2d7c7);
+        color: #4d1021;
+        border: 5px double #c49a78;
+        border-radius: 180px 180px 25px 25px;
+        padding: 48px 22px 38px;
+        box-shadow: 0 15px 35px #16000888;
+      }
+
+      .date-card .day {
+        font: 72px "Cormorant Garamond";
+        line-height: 1;
+      }
+
+      .date-card .month {
+        font: italic 26px "Cormorant Garamond";
+        margin: 8px;
+      }
+
+      .date-card p {
+        font-size: 11px;
+        line-height: 1.9;
+        color: #79505a;
+      }
+
+      .countdown {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin: 30px 0;
+      }
+
+      .countdown div {
+        min-width: 65px;
+        border: 1px solid #c28f76;
+        padding: 12px 7px;
+        border-radius: 8px;
+      }
+
+      .countdown strong {
+        display: block;
+        font: 30px "Cormorant Garamond";
+      }
+
+      .countdown span {
+        font-size: 8px;
+        letter-spacing: 2px;
+      }
+
+      .outline-btn,
+      .gold-btn {
+        display: inline-block;
+        text-decoration: none;
+        border-radius: 30px;
+        padding: 14px 22px;
+        font-size: 10px;
+        letter-spacing: 2px;
+        margin: 7px 4px;
+        transition: 0.3s;
+      }
+
+      .outline-btn {
+        border: 1px solid var(--gold);
+        color: var(--cream);
+        background: transparent;
+      }
+
+      .gold-btn {
+        background: #d8a77e;
+        color: #310711;
+        border: 1px solid #edc8a5;
+      }
+
+      .outline-btn:hover,
+      .gold-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 7px 20px #16000866;
+      }
+
+      /* EVENT FLIP CARDS */
+
+      .events-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        max-width: 480px;
+        margin: auto;
+      }
+
+      .event-card {
+        height: 235px;
+        perspective: 1000px;
+        cursor: pointer;
+      }
+
+      .event-inner {
+        height: 100%;
+        position: relative;
+        transition: transform 0.8s;
+        transform-style: preserve-3d;
+      }
+
+      .event-card.flipped .event-inner {
+        transform: rotateY(180deg);
+      }
+
+      .event-front,
+      .event-back {
+        position: absolute;
+        inset: 0;
+        border: 1px solid #c89b79;
+        border-radius: 22px;
+        backface-visibility: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 14px;
+      }
+
+      .event-front {
+        background: linear-gradient(145deg, #6a1029, #390511);
+      }
+
+      .event-back {
+        transform: rotateY(180deg);
+        background: linear-gradient(145deg, #fff0e4, #e8c8b6);
+        color: #4a1020;
+      }
+
+      .event-icon {
+        font-size: 35px;
+        margin-bottom: 16px;
+      }
+
+      .event-front small,
+      .event-back small {
+        font-size: 9px;
+        letter-spacing: 2px;
+      }
+
+      .event-front h3,
+      .event-back h3 {
+        font: 24px "Cormorant Garamond";
+        margin: 10px;
+      }
+
+      .event-front p,
+      .event-back p {
+        font-size: 11px;
+        line-height: 1.7;
+      }
+
+      .flip-note {
+        font-size: 9px;
+        letter-spacing: 3px;
+        margin: 25px;
+        color: #e6b99a;
+      }
+
+      /* OUR STORY / MEMORIES */
+
+      .story-section {
+        padding: 80px 18px;
+        text-align: center;
+        position: relative;
+      }
+
+      .story-poster {
+        width: 100%;
+        max-width: 520px;
+        display: block;
+        margin: 25px auto;
+        border: 2px solid #d9ad83;
+        border-radius: 22px;
+        box-shadow: 0 0 35px #e8a6b755;
+        animation: storyReveal 1.5s ease both;
+      }
+
+      @keyframes storyReveal {
+        from {
+          opacity: 0;
+          transform: translateY(45px) scale(0.96);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .story-caption {
+        font-family: "Great Vibes", cursive;
+        color: #f4c9a9;
+        font-size: 34px;
+        margin-top: 25px;
+      }
+
+      /* LOCATION */
+
+      .map-card {
+        max-width: 430px;
+        margin: 25px auto;
+        background: #fff0e4;
+        color: #4d1021;
+        border-radius: 25px;
+        padding: 20px;
+        text-align: left;
+      }
+
+      .map-art {
+        height: 170px;
+        border-radius: 15px;
+        margin-bottom: 18px;
+        background:
+          radial-gradient(ellipse at 55% 40%, #c9e0d6 0 25%, transparent 26%),
+          linear-gradient(
+            30deg,
+            transparent 45%,
+            #fff 46% 49%,
+            transparent 50%
+          ),
+          linear-gradient(150deg, #eee2d4, #f8eee4);
+        display: grid;
+        place-items: center;
+        color: #72132e;
+        font-size: 28px;
+      }
+
+      .map-card h3 {
+        font: 22px "Cormorant Garamond";
+      }
+
+      .map-card p {
+        font-size: 12px;
+        margin: 8px 0 15px;
+        color: #79505a;
+      }
+
+      /* WELCOME */
+
+      .welcome-text {
+        font: 24px "Cormorant Garamond";
+        line-height: 1.55;
+        max-width: 440px;
+        margin: auto;
+      }
+
+      .signature {
+        font: italic 19px "Cormorant Garamond";
+        margin-top: 35px;
+      }
+
+      footer {
+        padding: 45px 20px;
+        text-align: center;
+        border-top: 1px solid #b98a70;
+      }
+
+      footer p {
+        font-size: 10px;
+        letter-spacing: 2px;
+        line-height: 2;
+        color: #e9c6a9;
+      }
+
+      @media (max-width: 390px) {
+        section {
+          padding: 70px 17px;
+        }
+
+        .events-grid {
+          gap: 9px;
+        }
+
+        .event-card {
+          height: 220px;
+        }
+
+        .event-front h3,
+        .event-back h3 {
+          font-size: 21px;
+        }
+
+        .hero-frame {
+          min-height: 520px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- OPENING CURTAINS -->
+
+    <div id="curtainScreen">
+      <div class="curtain left">
+        <div class="curtain-bottom"></div>
+      </div>
+
+      <div class="curtain right">
+        <div class="curtain-bottom"></div>
+      </div>
+
+      <div class="open-prompt" onclick="openCurtain()">
+        <div class="open-circle">●</div>
+        TAP HERE TO OPEN
+      </div>
+    </div>
+
+    <!-- LANGUAGE SELECTION -->
+
+    <div id="languageScreen">
+      <div class="language-box">
+        <div class="ganesh">ॐ</div>
+        <div class="eyebrow">A CELEBRATION OF LOVE</div>
+
+        <h2>Choose Your Language</h2>
+        <p>अपनी भाषा चुनें</p>
+
+        <button class="lang-btn" onclick="chooseLanguage('en')">ENGLISH</button>
+
+        <button class="lang-btn" onclick="chooseLanguage('hi')">हिन्दी</button>
+      </div>
+    </div>
+
+    <!-- MAIN WEBSITE -->
+
+    <div id="site">
+      <div class="petals" id="petals"></div>
+
+      <!-- HERO / NAMES -->
+
+      <section class="hero">
+        <span class="floral f1">🌸</span>
+        <span class="floral f2">🌸</span>
+
+        <div class="hero-frame">
+          <div class="ganesh">ॐ</div>
+
+          <div
+            class="eyebrow"
+            data-en="TOGETHER WITH THEIR FAMILIES"
+            data-hi="अपने परिवारों के साथ"
+          >
+            TOGETHER WITH THEIR FAMILIES
+          </div>
+
+          <div class="script" data-en="Rohit Singh" data-hi="रोहित सिंह">
+            Rohit Singh
+          </div>
+
+          <div class="amp">&</div>
+
+          <div class="script" data-en="Tanu Singh" data-hi="तनु सिंह">
+            Tanu Singh
+          </div>
+
+          <div class="gold-line"></div>
+
+          <div
+            class="small"
+            data-en="REQUEST THE PLEASURE OF YOUR COMPANY"
+            data-hi="आपको सादर आमंत्रित करते हैं"
+          >
+            REQUEST THE PLEASURE OF YOUR COMPANY
+          </div>
+
+          <div
+            class="parents"
+            data-en="Son of Late Chandrama Singh<br>Daughter of Mr. Dinbandhu Singh"
+            data-hi="स्वर्गीय चंद्रमा सिंह के सुपुत्र<br>श्री दिनबंधु सिंह की सुपुत्री"
+          >
+            Son of Late Chandrama Singh<br />
+            Daughter of Mr. Dinbandhu Singh
+          </div>
+        </div>
+
+        <span class="floral f3">🌸</span>
+        <span class="floral f4">🌸</span>
+      </section>
+
+      <!-- SAVE THE DATE -->
+
+      <section>
+        <div class="eyebrow" data-en="SAVE THE DATE" data-hi="शुभ विवाह">
+          SAVE THE DATE
+        </div>
+
+        <h2
+          class="section-title"
+          data-en="Pop the Champagne"
+          data-hi="शुभ विवाह"
+        >
+          Pop the Champagne
+        </h2>
+
+        <div class="date-card">
+          <div style="font-size: 25px">♧</div>
+
+          <p data-en="WEDNESDAY" data-hi="बुधवार">WEDNESDAY</p>
+
+          <div class="day">21</div>
+
+          <div class="month" data-en="April" data-hi="अप्रैल">April</div>
+
+          <p>2027</p>
+
+          <div class="gold-line"></div>
+
+          <p
+            data-en="7:00 PM · Dinbandhu Singh House"
+            data-hi="शाम 7:00 बजे · दिनबंधु सिंह निवास"
+          >
+            7:00 PM · Dinbandhu Singh House
+          </p>
+        </div>
+
+        <div class="countdown" id="countdown">
+          <div>
+            <strong id="days">--</strong>
+            <span>DAYS</span>
+          </div>
+
+          <div>
+            <strong id="hours">--</strong>
+            <span>HOURS</span>
+          </div>
+
+          <div>
+            <strong id="minutes">--</strong>
+            <span>MIN</span>
+          </div>
+
+          <div>
+            <strong id="seconds">--</strong>
+            <span>SEC</span>
+          </div>
+        </div>
+
+        <button
+          class="outline-btn"
+          onclick="addCalendar()"
+          data-en="▢ ADD TO CALENDAR"
+          data-hi="▢ कैलेंडर में जोड़ें"
+        >
+          ▢ ADD TO CALENDAR
+        </button>
+      </section>
+
+      <!-- WEDDING EVENTS -->
+
+      <section>
+        <div
+          class="eyebrow"
+          data-en="SWIPE THROUGH THE CELEBRATIONS"
+          data-hi="खुशियों के रंग"
+        >
+          SWIPE THROUGH THE CELEBRATIONS
+        </div>
+
+        <h2
+          class="section-title"
+          data-en="Wedding Festivities"
+          data-hi="शुभ समारोह"
+        >
+          Wedding Festivities
+        </h2>
+
+        <div class="events-grid">
+          <!-- TILAK -->
+
+          <div class="event-card" onclick="this.classList.toggle('flipped')">
+            <div class="event-inner">
+              <div class="event-front">
+                <div class="event-icon">🥁</div>
+                <small>17 APR · 4:00 AM</small>
+                <h3 data-en="Tilak" data-hi="तिलक">Tilak</h3>
+                <p>Chapra</p>
+                <small>TAP TO FLIP</small>
+              </div>
+
+              <div class="event-back">
+                <div class="event-icon">🌼</div>
+                <h3 data-en="Tilak Ceremony" data-hi="तिलक समारोह">
+                  Tilak Ceremony
+                </h3>
+                <p
+                  data-en="Saturday · 17 April 2027<br>4:00 AM"
+                  data-hi="शनिवार · 17 अप्रैल 2027<br>सुबह 4:00 बजे"
+                >
+                  Saturday · 17 April 2027<br />4:00 AM
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- HALDI -->
+
+          <div class="event-card" onclick="this.classList.toggle('flipped')">
+            <div class="event-inner">
+              <div class="event-front">
+                <div class="event-icon">🌻</div>
+                <small>19 APR · 1:00 PM</small>
+                <h3 data-en="Haldi" data-hi="हल्दी">Haldi</h3>
+                <p>Dinbandhu Singh House</p>
+                <small>TAP TO FLIP</small>
+              </div>
+
+              <div class="event-back">
+                <div class="event-icon">🌼</div>
+                <h3 data-en="Haldi Ceremony" data-hi="हल्दी समारोह">
+                  Haldi Ceremony
+                </h3>
+                <p
+                  data-en="Monday · 19 April 2027<br>1:00 PM"
+                  data-hi="सोमवार · 19 अप्रैल 2027<br>दोपहर 1:00 बजे"
+                >
+                  Monday · 19 April 2027<br />1:00 PM
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- MEHENDI -->
+
+          <div class="event-card" onclick="this.classList.toggle('flipped')">
+            <div class="event-inner">
+              <div class="event-front">
+                <div class="event-icon">🌿</div>
+                <small>20 APR · 7:00 PM</small>
+                <h3 data-en="Mehendi" data-hi="मेहंदी">Mehendi</h3>
+                <p>Dinbandhu Singh House</p>
+                <small>TAP TO FLIP</small>
+              </div>
+
+              <div class="event-back">
+                <div class="event-icon">🌿</div>
+                <h3 data-en="Mehendi Ceremony" data-hi="मेहंदी समारोह">
+                  Mehendi Ceremony
+                </h3>
+                <p
+                  data-en="Tuesday · 20 April 2027<br>7:00 PM"
+                  data-hi="मंगलवार · 20 अप्रैल 2027<br>शाम 7:00 बजे"
+                >
+                  Tuesday · 20 April 2027<br />7:00 PM
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- WEDDING -->
+
+          <div class="event-card" onclick="this.classList.toggle('flipped')">
+            <div class="event-inner">
+              <div class="event-front">
+                <div class="event-icon">🪔</div>
+                <small>21 APR · 7:59 PM</small>
+                <h3 data-en="Pheras / Wedding" data-hi="फेरे / विवाह">
+                  Pheras / Wedding
+                </h3>
+                <p>Dinbandhu Singh House</p>
+                <small>TAP TO FLIP</small>
+              </div>
+
+              <div class="event-back">
+                <div class="event-icon">🪔</div>
+                <h3 data-en="Wedding Ceremony" data-hi="विवाह समारोह">
+                  Wedding Ceremony
+                </h3>
+                <p
+                  data-en="Wednesday · 21 April 2027<br>Pheras · 7:59 PM"
+                  data-hi="बुधवार · 21 अप्रैल 2027<br>फेरे · रात 7:59 बजे"
+                >
+                  Wednesday · 21 April 2027<br />
+                  Pheras · 7:59 PM
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p
+          class="flip-note"
+          data-en="TAP A CARD TO FLIP IT"
+          data-hi="जानकारी देखने के लिए कार्ड दबाएं"
+        >
+          TAP A CARD TO FLIP IT
+        </p>
+      </section>
+
+      <!-- OUR STORY / AESTHETIC MEMORIES -->
+
+      <section class="story-section">
+        <div class="eyebrow" data-en="MOMENTS" data-hi="यादगार पल">MOMENTS</div>
+
+        <h2 class="section-title" data-en="Our Story" data-hi="हमारी कहानी">
+          Our Story
+        </h2>
+
+        <div class="gold-line"></div>
+
+        <img
+          src="./authentic-indian-bride-groom-s-hands-holding-together-traditional-wedding-attire.jpg"
+          alt="Rohit and Tanu wedding memories"
+          class="story-poster"
+        />
+
+        <p
+          class="story-caption"
+          data-en="Forever Together"
+          data-hi="सदा के लिए एक साथ"
+        >
+          Forever Together
+        </p>
+      </section>
+
+      <!-- LOCATION -->
+
+      <section>
+        <div class="eyebrow" data-en="LOCATION" data-hi="शुभ स्थल">
+          LOCATION
+        </div>
+
+        <h2 class="section-title" data-en="How to Reach" data-hi="कैसे पहुंचें">
+          How to Reach
+        </h2>
+
+        <div class="map-card">
+          <div class="map-art">📍</div>
+
+          <h3>Dinbandhu Singh House</h3>
+
+          <p>Mahdah, Buxar, Bihar 802103</p>
+
+          <a
+            class="gold-btn"
+            href="https://maps.app.goo.gl/411asLV2C9WcyfqT9"
+            target="_blank"
+            rel="noopener"
+            data-en="➤ GET DIRECTIONS"
+            data-hi="➤ रास्ता देखें"
+          >
+            ➤ GET DIRECTIONS
+          </a>
+
+          <button
+            class="outline-btn"
+            style="color: #571026; border-color: #9c6b55"
+            onclick="copyAddress()"
+            data-en="COPY ADDRESS"
+            data-hi="पता कॉपी करें"
+          >
+            COPY ADDRESS
+          </button>
+        </div>
+      </section>
+
+      <!-- WELCOME MESSAGE -->
+
+      <section>
+        <div class="eyebrow" data-en="WITH LOVE" data-hi="सप्रेम आमंत्रण">
+          WITH LOVE
+        </div>
+
+        <h2
+          class="section-title"
+          data-en="We Warmly Welcome You"
+          data-hi="हार्दिक स्वागत"
+        >
+          We Warmly Welcome You
+        </h2>
+
+        <p
+          class="welcome-text"
+          data-en="Your presence and blessings will make our special day even more beautiful. Please join us and bless the couple."
+          data-hi="आपकी उपस्थिति और आशीर्वाद हमारे इस खास दिन को और भी यादगार बनाएंगे। कृपया पधारकर वर-वधू को अपना आशीर्वाद दें।"
+        >
+          Your presence and blessings will make our special day even more
+          beautiful. Please join us and bless the couple.
+        </p>
+
+        <div
+          class="signature"
+          data-en="With love, Rohit & Tanu's Family"
+          data-hi="सप्रेम, रोहित एवं तनु का परिवार"
+        >
+          With love, Rohit & Tanu's Family
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+
+      <footer>
+        <p>ROHIT ♡ TANU</p>
+
+        <p
+          data-en="MADE WITH LOVE · 21 APRIL 2027"
+          data-hi="स्नेह सहित · 21 अप्रैल 2027"
+        >
+          MADE WITH LOVE · 21 APRIL 2027
+        </p>
+      </footer>
+    </div>
+    <audio id="weddingMusic" loop preload="auto">
+      <source
+        src="./Mere Ram Jai Jai Ram - Jai Jai Ram _ Ramayana.mp3"
+        type="audio/mpeg"
+      />
+    </audio>
+
+    <script>
+      /* OPEN CURTAINS */
+
+      function openCurtain() {
+        const screen = document.getElementById("curtainScreen");
+
+        screen.classList.add("open");
+
+        setTimeout(() => {
+          screen.style.opacity = "0";
+          screen.style.visibility = "hidden";
+
+          document.getElementById("languageScreen").style.display = "grid";
+        }, 1900);
+      }
+
+      /* LANGUAGE CHANGE */
+
+      let currentLanguage = "en";
+
+      function chooseLanguage(lang) {
+        currentLanguage = lang;
+
+        document.querySelectorAll("[data-en]").forEach((el) => {
+          el.innerHTML = el.dataset[lang];
+        });
+
+        document.documentElement.lang = lang;
+
+        document.getElementById("languageScreen").style.display = "none";
+
+        document.getElementById("site").style.display = "block";
+
+        // Play wedding music
+        const music = document.getElementById("weddingMusic");
+
+        music.volume = 0.7;
+        music.currentTime = 0;
+
+        const playPromise = music.play();
+
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              console.log("Wedding music started!");
+            })
+            .catch((error) => {
+              console.log("Music playback error:", error);
+            });
+        }
+
+        window.scrollTo(0, 0);
+      }
+
+      /* COPY ADDRESS */
+
+      function copyAddress() {
+        const address = "Dinbandhu Singh House, Mahdah, Buxar, Bihar 802103";
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(address).then(() => {
+            alert(
+              currentLanguage === "hi" ? "पता कॉपी हो गया!" : "Address copied!",
+            );
+          });
+        } else {
+          const field = document.createElement("textarea");
+
+          field.value = address;
+
+          document.body.appendChild(field);
+
+          field.select();
+
+          document.execCommand("copy");
+
+          field.remove();
+
+          alert(
+            currentLanguage === "hi" ? "पता कॉपी हो गया!" : "Address copied!",
+          );
+        }
+      }
+
+      /* ADD TO CALENDAR */
+
+      function addCalendar() {
+        const event = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "BEGIN:VEVENT",
+          "DTSTART:20270421T133000Z",
+          "DTEND:20270421T160000Z",
+          "SUMMARY:Rohit and Tanu Wedding",
+          "LOCATION:Dinbandhu Singh House, Mahdah, Buxar, Bihar 802103",
+          "DESCRIPTION:Wedding celebration of Rohit Singh and Tanu Singh",
+          "END:VEVENT",
+          "END:VCALENDAR",
+        ].join("\r\n");
+
+        const blob = new Blob([event], {
+          type: "text/calendar",
+        });
+
+        const url = URL.createObjectURL(blob);
+
+        const a = document.createElement("a");
+
+        a.href = url;
+        a.download = "Rohit-Tanu-Wedding.ics";
+
+        a.click();
+
+        URL.revokeObjectURL(url);
+      }
+
+      /* COUNTDOWN */
+
+      function updateCountdown() {
+        const target = new Date("2027-04-21T19:00:00+05:30").getTime();
+
+        const now = Date.now();
+
+        const diff = target - now;
+
+        if (diff <= 0) {
+          document.getElementById("countdown").innerHTML =
+            "THE WEDDING DAY IS HERE!";
+
+          return;
+        }
+
+        const units = {
+          days: Math.floor(diff / 86400000),
+
+          hours: Math.floor(diff / 3600000) % 24,
+
+          minutes: Math.floor(diff / 60000) % 60,
+
+          seconds: Math.floor(diff / 1000) % 60,
+        };
+
+        Object.keys(units).forEach((key) => {
+          document.getElementById(key).textContent = String(
+            units[key],
+          ).padStart(2, "0");
+        });
+      }
+
+      updateCountdown();
+
+      setInterval(updateCountdown, 1000);
+
+      /* FALLING ROSE PETALS */
+
+      const petals = document.getElementById("petals");
+
+      for (let i = 0; i < 32; i++) {
+        const p = document.createElement("i");
+
+        p.className = "petal";
+
+        p.style.left = Math.random() * 100 + "%";
+
+        p.style.animationDuration = 7 + Math.random() * 10 + "s";
+
+        p.style.animationDelay = -Math.random() * 15 + "s";
+
+        p.style.transform = "scale(" + (0.5 + Math.random()) + ")";
+
+        petals.appendChild(p);
+      }
+    </script>
+  </body>
+</html>
